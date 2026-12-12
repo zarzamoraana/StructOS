@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane prefHeight="460.0" prefWidth="760.0"
+           style="-fx-background-color: linear-gradient(to bottom right, #72efdd 0%, #caf0f8 50%, #b7e4c7 100%);"
+           xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.structos.app.structos.MenuController">
+
+    <ImageView fx:id="imgFondo" fitHeight="460.0" fitWidth="760.0"
+               pickOnBounds="true" preserveRatio="false"/>
+
+    <VBox maxHeight="412.0" maxWidth="712.0" spacing="12.0" alignment="CENTER"
+          style="-fx-background-color: rgba(144, 202, 249, 0.24);
+                 -fx-background-radius: 16;
+                 -fx-border-color: rgba(255, 255, 255, 0.85);
+                 -fx-border-width: 1.5;
+                 -fx-border-radius: 18;">
+        <padding>
+            <Insets top="16.0" right="22.0" bottom="16.0" left="22.0"/>
+        </padding>
+
+        <HBox alignment="CENTER_LEFT" spacing="10.0" maxWidth="Infinity">
+            <VBox HBox.hgrow="ALWAYS" spacing="1.0">
+                <Label fx:id="lblTituloMenu" text="StructOS"/>
+                <Label fx:id="lblSubtituloMenu"
+                       text="Menú principal — Estructuras de datos y algoritmos"/>
+            </VBox>
+
+            <Button fx:id="btnVolverSplash" text="Inicio"
+                    onAction="#volverSplash"
+                    style="-fx-background-color: rgba(255, 255, 255, 0.78);
+                           -fx-text-fill: #133c55;
+                           -fx-font-family: 'Trebuchet MS';
+                           -fx-font-size: 12px;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 10;
+                           -fx-border-color: rgba(255, 255, 255, 0.95);
+                           -fx-border-radius: 10;
+                           -fx-padding: 6 14 6 14;
+                           -fx-cursor: hand;"/>
+        </HBox>
+
+        <GridPane hgap="12.0" vgap="12.0" VBox.vgrow="ALWAYS" maxWidth="Infinity">
+            <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0"/>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0"/>
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints vgrow="ALWAYS" percentHeight="50.0"/>
+                <RowConstraints vgrow="ALWAYS" percentHeight="50.0"/>
+            </rowConstraints>
+
+            <VBox GridPane.columnIndex="0" GridPane.rowIndex="0"
+                  alignment="CENTER_LEFT" spacing="6.0"
+                  style="-fx-background-color: rgba(255, 255, 255, 0.34);
+                         -fx-background-radius: 14;
+                         -fx-border-color: rgba(255, 255, 255, 0.85);
+                         -fx-border-radius: 14;">
+                <padding>
+                    <Insets top="12.0" right="14.0" bottom="12.0" left="14.0"/>
+                </padding>
+                <Label fx:id="lblCard1" text="Estructuras Lineales"/>
+                <Label fx:id="lblDesc1" text="Listas enlazadas, pilas y colas." wrapText="true"/>
+                <Button text="Abrir" onAction="#abrirLineales"
+                        style="-fx-background-color: linear-gradient(to bottom, #d9ff66, #70e000 55%, #38b000);
+                               -fx-text-fill: #082f0a;
+                               -fx-font-family: 'Trebuchet MS';
+                               -fx-font-size: 12px;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 10;
+                               -fx-padding: 5 16 5 16;
+                               -fx-cursor: hand;"/>
+            </VBox>
+
+            <VBox GridPane.columnIndex="1" GridPane.rowIndex="0"
+                  alignment="CENTER_LEFT" spacing="6.0"
+                  style="-fx-background-color: rgba(255, 255, 255, 0.34);
+                         -fx-background-radius: 14;
+                         -fx-border-color: rgba(255, 255, 255, 0.85);
+                         -fx-border-radius: 14;">
+                <padding>
+                    <Insets top="12.0" right="14.0" bottom="12.0" left="14.0"/>
+                </padding>
+                <Label fx:id="lblCard2" text="Estructuras No Lineales"/>
+                <Label fx:id="lblDesc2" text="Árboles y grafos interactivos." wrapText="true"/>
+                <Button text="Abrir" onAction="#abrirNoLineales"
+                        style="-fx-background-color: linear-gradient(to bottom, #d9ff66, #70e000 55%, #38b000);
+                               -fx-text-fill: #082f0a;
+                               -fx-font-family: 'Trebuchet MS';
+                               -fx-font-size: 12px;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 10;
+                               -fx-padding: 5 16 5 16;
+                               -fx-cursor: hand;"/>
+            </VBox>
+
+            <VBox GridPane.columnIndex="0" GridPane.rowIndex="1"
+                  alignment="CENTER_LEFT" spacing="6.0"
+                  style="-fx-background-color: rgba(255, 255, 255, 0.34);
+                         -fx-background-radius: 14;
+                         -fx-border-color: rgba(255, 255, 255, 0.85);
+                         -fx-border-radius: 14;">
+                <padding>
+                    <Insets top="12.0" right="14.0" bottom="12.0" left="14.0"/>
+                </padding>
+                <Label fx:id="lblCard3" text="Algoritmos de Ordenamiento"/>
+                <Label fx:id="lblDesc3" text="Burbuja, selección, inserción y más." wrapText="true"/>
+                <Button text="Abrir" onAction="#abrirOrdenamiento"
+                        style="-fx-background-color: linear-gradient(to bottom, #d9ff66, #70e000 55%, #38b000);
+                               -fx-text-fill: #082f0a;
+                               -fx-font-family: 'Trebuchet MS';
+                               -fx-font-size: 12px;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 10;
+                               -fx-padding: 5 16 5 16;
+                               -fx-cursor: hand;"/>
+            </VBox>
+
+            <VBox GridPane.columnIndex="1" GridPane.rowIndex="1"
+                  alignment="CENTER_LEFT" spacing="6.0"
+                  style="-fx-background-color: rgba(255, 255, 255, 0.34);
+                         -fx-background-radius: 14;
+                         -fx-border-color: rgba(255, 255, 255, 0.85);
+                         -fx-border-radius: 14;">
+                <padding>
+                    <Insets top="12.0" right="14.0" bottom="12.0" left="14.0"/>
+                </padding>
+                <Label fx:id="lblCard4" text="Algoritmos de Búsqueda"/>
+                <Label fx:id="lblDesc4" text="Búsqueda lineal y binaria." wrapText="true"/>
+                <Button text="Abrir" onAction="#abrirBusqueda"
+                        style="-fx-background-color: linear-gradient(to bottom, #d9ff66, #70e000 55%, #38b000);
+                               -fx-text-fill: #082f0a;
+                               -fx-font-family: 'Trebuchet MS';
+                               -fx-font-size: 12px;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 10;
+                               -fx-padding: 5 16 5 16;
+                               -fx-cursor: hand;"/>
+            </VBox>
+        </GridPane>
+
+        <Label fx:id="lblEstadoMenu" text="Selecciona un tema"/>
+    </VBox>
+</StackPane>
